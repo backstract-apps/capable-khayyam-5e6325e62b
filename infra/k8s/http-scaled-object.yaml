@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: capable-khayyam-5e6325e62b-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-b0e5c1-coll-7b9f91a99c6f48beafc20d38fea7bfd4/ # e.g. /infallible-naveen-... capable-khayyam-5e6325e62b/
+  scaleTargetRef:
+    name: capable-khayyam-5e6325e62b-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: capable-khayyam-5e6325e62b-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
